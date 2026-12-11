@@ -5,6 +5,17 @@ package i18n
 
 // Type descriptions follow @gregoiref/cz-config.
 var english = map[string]string{
+	// Releases: versions and changelogs (ADR-0013).
+	"release.changelog.section_unknown": `{at}: "{section}" is not a changelog section (one of {sections}).`,
+	"release.changelog.outside_section": `{at}: text before any "### <section>" heading.`,
+	"release.changelog.not_an_entry":    `{at}: text that is not a "- " entry.`,
+	"release.changelog.no_unreleased":   `CHANGELOG.md has no [Unreleased] section.`,
+	"release.changelog.no_section":      `CHANGELOG.md has no section for {version}.`,
+	"release.changelog.undated":         `The section of {version} in CHANGELOG.md has no release date.`,
+	"release.changelog.empty_section":   `The section of {version} in CHANGELOG.md is empty.`,
+	"release.date.invalid":              `"{date}" is not a date in the YYYY-MM-DD form.`,
+	"release.nothing":                   `Nothing to write for {version}: [Unreleased] and changelog.d/ are empty.`,
+
 	"deliver.doctor_blocking":               "ship doctor reports a blocking problem; run ship doctor.",
 	"cli.ship.confirm":                      "Ship it? [Y/n]",
 	"cli.ship.aborted":                      "Nothing changed.",
@@ -656,6 +667,17 @@ var english = map[string]string{
 	"undo.config_changed":                    "{file} changed since {key} was edited: ship undo keeps that later change, nothing changed. Edit the file, or use ship config set or unset."}
 
 var french = map[string]string{
+	// Releases: versions and changelogs (ADR-0013).
+	"release.changelog.section_unknown": `{at} : « {section} » n'est pas une section du changelog (au choix : {sections}).`,
+	"release.changelog.outside_section": `{at} : du texte avant tout titre « ### <section> ».`,
+	"release.changelog.not_an_entry":    `{at} : du texte qui n'est pas une entrée « - ».`,
+	"release.changelog.no_unreleased":   `CHANGELOG.md n'a pas de section [Unreleased].`,
+	"release.changelog.no_section":      `CHANGELOG.md n'a pas de section pour {version}.`,
+	"release.changelog.undated":         `La section de {version} dans CHANGELOG.md n'a pas de date de publication.`,
+	"release.changelog.empty_section":   `La section de {version} dans CHANGELOG.md est vide.`,
+	"release.date.invalid":              `« {date} » n'est pas une date au format AAAA-MM-JJ.`,
+	"release.nothing":                   `Rien à écrire pour {version} : [Unreleased] et changelog.d/ sont vides.`,
+
 	"deliver.doctor_blocking":               "ship doctor signale un problème bloquant ; lance ship doctor.",
 	"cli.ship.confirm":                      "On livre ? [O/n]",
 	"cli.ship.aborted":                      "Rien n'a changé.",

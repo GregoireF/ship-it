@@ -254,6 +254,31 @@ const (
 	StackChangedSince Code = "SHIP-W1015"
 )
 
+// Codes of releases: versions and changelogs (11xx range).
+const (
+	// ChangelogUnknownSection: a changelog heading is not one of Keep a
+	// Changelog's sections.
+	ChangelogUnknownSection Code = "SHIP-E1101"
+	// ChangelogOutsideSection: changelog text comes before any "### <section>".
+	ChangelogOutsideSection Code = "SHIP-E1102"
+	// ChangelogNotAnEntry: a changelog line is neither an entry ("- ") nor
+	// the continuation of one.
+	ChangelogNotAnEntry Code = "SHIP-E1103"
+	// ChangelogNoUnreleased: CHANGELOG.md has no [Unreleased] section to date.
+	ChangelogNoUnreleased Code = "SHIP-E1104"
+	// ChangelogNoSection: CHANGELOG.md has no section for the version.
+	ChangelogNoSection Code = "SHIP-E1105"
+	// ChangelogUndated: the version's section has no release date.
+	ChangelogUndated Code = "SHIP-E1106"
+	// ChangelogEmptySection: the version's section has no notes.
+	ChangelogEmptySection Code = "SHIP-E1107"
+	// NothingToRelease: no commit since the last release calls for a new
+	// version, or there are no notes to write.
+	NothingToRelease Code = "SHIP-E1108"
+	// InvalidReleaseDate: a release date is not YYYY-MM-DD.
+	InvalidReleaseDate Code = "SHIP-E1109"
+)
+
 // Fault is an error with a stable code, a message key and parameters.
 type Fault struct {
 	Code   Code

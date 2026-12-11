@@ -23,8 +23,12 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"regexp"
 	"strings"
+
+	"github.com/GregoireF/ship-it/internal/core/convention"
+	"github.com/GregoireF/ship-it/internal/core/fault"
+	"github.com/GregoireF/ship-it/internal/core/release"
+	"github.com/GregoireF/ship-it/internal/i18n"
 )
 
 func main() {
@@ -47,9 +51,18 @@ func main() {
 		err = run(args, string(content))
 	}
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "releasenotes:", err)
+		fmt.Fprintln(os.Stderr, "releasenotes:", message(err))
 		os.Exit(1)
 	}
+}
+
+// message renders a fault in English, with its code; other errors as they are.
+func message(err error) string {
+	var f *fault.Fault
+	if errors.As(err, &f) {
+		return string(f.Code) + ": " + i18n.Render(i18n.English, f.Key, f.Params)
+	}
+	return err.Error()
 }
 
 func run(args []string, changelog string) error {
@@ -66,7 +79,7 @@ func run(args []string, changelog string) error {
 			}
 			return err
 		}
-		out, err := release(changelog, fragments, args[1], args[2], "")
+		out, err := date(changelog, fragments, args[1], args[2])
 		if err != nil {
 			return err
 		}
@@ -84,38 +97,25 @@ func run(args []string, changelog string) error {
 	return write(os.Stdout, changelog, args[0])
 }
 
-// heading is a version heading of Keep a Changelog: "## [0.1.2] - 2026-11-12".
-var heading = regexp.MustCompile(`(?m)^## \[([^\]]+)\](.*)$`)
+// date turns [Unreleased] and the fragments into the dated section of version.
+func date(changelog string, fragments release.Entries, version, day string) (string, error) {
+	v, err := convention.ParseVersion(version)
+	if err != nil {
+		return "", err
+	}
+	written, err := release.Unreleased(changelog)
+	if err != nil {
+		return "", err
+	}
+	return release.Date(changelog, v, day, written.Merge(fragments), release.DateOptions{Note: unreleasedNote})
+}
 
-// write prints the section of version ("v0.1.2" or "0.1.2"), its body only,
-// with the link definitions at the end of the file left out.
+// write prints the section of version ("v0.1.2" or "0.1.2"), its body only.
 func write(w io.Writer, changelog, version string) error {
-	version = strings.TrimPrefix(version, "v")
-	matches := heading.FindAllStringSubmatchIndex(changelog, -1)
-	for i, m := range matches {
-		if changelog[m[2]:m[3]] != version {
-			continue
-		}
-		if !regexp.MustCompile(`\d{4}-\d{2}-\d{2}`).MatchString(changelog[m[4]:m[5]]) {
-			return fmt.Errorf("the section of %s has no release date", version)
-		}
-		end := len(changelog)
-		if i+1 < len(matches) {
-			end = matches[i+1][0]
-		}
-		var body []string
-		for _, line := range strings.Split(changelog[m[1]:end], "\n") {
-			if regexp.MustCompile(`^\[[^\]]+\]: `).MatchString(line) {
-				continue // a link definition of the file's footer
-			}
-			body = append(body, line)
-		}
-		notes := strings.TrimSpace(strings.Join(body, "\n"))
-		if notes == "" {
-			return fmt.Errorf("the section of %s is empty", version)
-		}
-		_, err := fmt.Fprintln(w, notes)
+	notes, err := release.Section(changelog, version)
+	if err != nil {
 		return err
 	}
-	return errors.New("CHANGELOG.md has no section for " + version)
+	_, err = fmt.Fprintln(w, notes)
+	return err
 }
