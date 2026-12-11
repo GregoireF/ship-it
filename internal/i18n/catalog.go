@@ -15,6 +15,8 @@ var english = map[string]string{
 	"release.changelog.empty_section":   `The section of {version} in CHANGELOG.md is empty.`,
 	"release.date.invalid":              `"{date}" is not a date in the YYYY-MM-DD form.`,
 	"release.nothing":                   `Nothing to write for {version}: [Unreleased] and changelog.d/ are empty.`,
+	"release.nothing_since":             `Nothing to release: no commit since {tag} changes what users get.`,
+	"release.nothing_yet":               `Nothing to release: no commit changes what users get yet.`,
 
 	"deliver.doctor_blocking":               "ship doctor reports a blocking problem; run ship doctor.",
 	"cli.ship.confirm":                      "Ship it? [Y/n]",
@@ -677,6 +679,8 @@ var french = map[string]string{
 	"release.changelog.empty_section":   `La section de {version} dans CHANGELOG.md est vide.`,
 	"release.date.invalid":              `« {date} » n'est pas une date au format AAAA-MM-JJ.`,
 	"release.nothing":                   `Rien à écrire pour {version} : [Unreleased] et changelog.d/ sont vides.`,
+	"release.nothing_since":             `Rien à publier : aucun commit depuis {tag} ne change ce que reçoivent les utilisateurs.`,
+	"release.nothing_yet":               `Rien à publier : aucun commit ne change encore ce que reçoivent les utilisateurs.`,
 
 	"deliver.doctor_blocking":               "ship doctor signale un problème bloquant ; lance ship doctor.",
 	"cli.ship.confirm":                      "On livre ? [O/n]",
