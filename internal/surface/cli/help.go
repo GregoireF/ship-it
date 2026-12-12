@@ -48,6 +48,7 @@ var commandGroups = map[string]struct{ usage, key string }{
 	"check":   {"ship check <command> [flags] [arguments]", "cli.help.check_commands"},
 	"mcp":     {"ship mcp [<command>] [flags]", "cli.help.mcp_commands"},
 	"roadmap": {"ship roadmap <command> [flags]", "cli.help.roadmap_commands"},
+	"release": {"ship release <command> [flags]", "cli.help.release_commands"},
 	"skill":   {"ship skill <command> [flags]", "cli.help.skill_commands"},
 }
 

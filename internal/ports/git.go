@@ -140,8 +140,12 @@ type Git interface {
 	// base..HEAD, oldest first; with base "" only HEAD's.
 	CommitMessagesSince(ctx context.Context, base string) ([]string, error)
 	// CommitsBetween returns the commits of from..to (reachable from to, not
-	// from from), oldest first, with their raw identities and messages.
+	// from from), oldest first, with their raw identities and messages; with
+	// from "" every commit reachable from to.
 	CommitsBetween(ctx context.Context, from, to string) ([]CommitRecord, error)
+	// Tags returns the names of the tags reachable from rev, in no order;
+	// with rev "" every tag of the repository.
+	Tags(ctx context.Context, rev string) ([]string, error)
 	// SignedCommits reports which of the commits ids carry a signature,
 	// valid or not (verifying it is GitHub's job).
 	SignedCommits(ctx context.Context, ids []string) (map[string]bool, error)

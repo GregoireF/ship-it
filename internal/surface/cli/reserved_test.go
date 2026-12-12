@@ -49,6 +49,7 @@ var helpArgs = map[string][]string{
 	"init":               {"init", "--help"},
 	"sync":               {"sync", "--help"},
 	"roadmap sync":       {"roadmap", "sync", "--help"},
+	"release plan":       {"release", "plan", "--help"},
 	"mcp install":        {"mcp", "install", "--help"},
 	"stack":              {"stack", "--help"},
 	"stack publish":      {"stack", "publish", "--help"},
