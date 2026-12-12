@@ -130,6 +130,8 @@ func (r runner) dispatch(args []string) int {
 		return r.roadmap(args[1:])
 	case "label":
 		return r.label(args[1:])
+	case "release":
+		return r.release(args[1:])
 	case "status":
 		return r.statusCommand(args[1:])
 	case "tidy":

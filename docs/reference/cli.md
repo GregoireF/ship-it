@@ -389,6 +389,18 @@ ship label --pr N [--dry-run] [--yes] [--json]
 
 Only labels the repository has are used. Once a `size/` label is there, only the size is refreshed.
 
+### `ship release plan`
+
+Shows the next release of `HEAD` and changes nothing: its version, the commits that decide it and its notes.
+
+```text
+ship release plan [--json]
+```
+
+The next version follows the highest `vX.Y.Z` tag of the repository. The commits are counted from the highest version tag `HEAD` reaches. The two differ after a maintenance release made on another branch: `v0.1.2` cut from `v0.1.0` is never released again, and the commits since `v0.1.0` still count. The increment is the highest impact of those commits: a breaking change is major, otherwise each type's `release` (`ship types`). Before 1.0.0 a breaking change increments the minor version, and the version after a pre-release is that release itself. The first release is `0.1.0`. Commits whose header does not follow the conventions change no version, and the plan counts them.
+
+The notes are the fragments of `changelog.d/` in `HEAD`. Without fragments, they are written from the commits: one entry per commit that calls for a release, in its Keep a Changelog section. With no such commit it exits `1` (`SHIP-E1108`).
+
 ## Conventions
 
 ### `ship check title`

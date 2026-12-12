@@ -24,7 +24,7 @@ var everyCommand = [][]string{
 	{"stack"}, {"stack", "status"}, {"stack", "sync"}, {"stack", "merge"}, {"stack", "publish"},
 	{"mcp"}, {"mcp", "install"}, {"uninstall"}, {"bug"}, {"skill"}, {"skill", "install"}, {"rewind"}, {"watch"},
 	{"config"}, {"config", "get"}, {"config", "set"}, {"config", "unset"}, {"config", "explain"},
-	{"init"}, {"sync"}, {"roadmap"}, {"roadmap", "sync"},
+	{"init"}, {"sync"}, {"roadmap"}, {"roadmap", "sync"}, {"release"}, {"release", "plan"},
 	{"check"}, {"check", "title"}, {"check", "branch"}, {"check", "signoff"}, {"check", "gates"},
 }
 
