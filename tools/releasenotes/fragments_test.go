@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/GregoireF/ship-it/internal/core/release"
 )
 
 func TestReleaseAssemblesTheFragments(t *testing.T) {
@@ -27,7 +29,7 @@ func TestReleaseAssemblesTheFragments(t *testing.T) {
 	}
 	changelog := "# Changelog\n\n## [Unreleased]\n\n### Added\n\n- `ship uninstall` (#1).\n\n## [0.1.1] - 2026-11-07\n\nFixes.\n\n" +
 		"[Unreleased]: https://github.com/GregoireF/ship-it/compare/v0.1.1...HEAD\n[0.1.1]: https://github.com/GregoireF/ship-it/compare/v0.1.0...v0.1.1\n"
-	got, err := release(changelog, fragments, "v0.2.0", "2026-12-01", "")
+	got, err := date(changelog, fragments, "v0.2.0", "2026-12-01")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,14 +46,14 @@ func TestReleaseAssemblesTheFragments(t *testing.T) {
 		t.Errorf("notes of the new release: %q, %v", notes.String(), err)
 	}
 	// Once released, [Unreleased] holds only the note: nothing pending.
-	if p, err := pending(got, entries{}); err != nil || p != "" {
+	if p, err := pending(got, release.Entries{}); err != nil || p != "" {
 		t.Errorf("pending after the release: %q, %v", p, err)
 	}
 }
 
 func TestFragmentsAreWellFormed(t *testing.T) {
 	for _, bad := range []string{"- an entry without a section\n", "### Improved\n\n- x\n", "### Fixed\n\nprose, not an entry\n"} {
-		if _, err := parseEntries(bad, "f.md"); err == nil {
+		if _, err := release.ParseEntries(bad, "f.md"); err == nil {
 			t.Errorf("accepted %q", bad)
 		}
 	}

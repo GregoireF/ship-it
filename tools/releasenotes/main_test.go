@@ -5,6 +5,7 @@ package main
 
 import (
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -59,7 +60,7 @@ func TestEveryReleaseHasNotes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, m := range heading.FindAllStringSubmatch(string(content), -1) {
+	for _, m := range regexp.MustCompile(`(?m)^## \[([^\]]+)\]`).FindAllStringSubmatch(string(content), -1) {
 		if m[1] == "Unreleased" {
 			continue
 		}
