@@ -27,9 +27,9 @@ inputs:
     description: >
       "true" also checks the archive's build provenance with
       `gh attestation verify` (signed by ship-it's release workflow), using
-      the job's token. Off by default until tested on the first public release.
+      the job's token. "false" skips it and keeps only the checksum.
     required: false
-    default: "false"
+    default: "true"
 
 runs:
   using: composite
