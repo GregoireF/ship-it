@@ -2,7 +2,7 @@
 # Copyright 2026 Grégoire Favreau
 #
 # Real end-to-end run, every night (docs/design/workflows.md §11, #60): ship,
-# built from main, works on the public GregoireF/ship-it-sandbox repository
+# built from main, works on the public GregoireF/sandbox repository
 # against the real GitHub. The tests in cmd/ship use a fake GitHub; the first
 # run by hand on the sandbox found five bugs they could not see.
 #
@@ -40,7 +40,7 @@ jobs:
       contents: read
       issues: write # open or comment the issue of a failed run, in this repository
     env:
-      SANDBOX: GregoireF/ship-it-sandbox
+      SANDBOX: GregoireF/sandbox
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,7 +57,7 @@ jobs:
           client-id: ${{ secrets.SANDBOX_APP_CLIENT_ID }}
           private-key: ${{ secrets.SANDBOX_APP_PRIVATE_KEY }}
           owner: GregoireF
-          repositories: ship-it-sandbox
+          repositories: sandbox
           # No more than the run needs, even if the App gets more one day.
           permission-contents: write
           permission-pull-requests: write
@@ -160,7 +160,7 @@ jobs:
           set -euo pipefail
           failed="$(cat "$RUNNER_TEMP/step" 2>/dev/null || echo "setting up")"
           title="Nightly real run failed"
-          body="The nightly real run on GregoireF/ship-it-sandbox failed at: **$failed**.
+          body="The nightly real run on GregoireF/sandbox failed at: **$failed**.
 
           Run: $RUN_URL"
           existing="$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')"
