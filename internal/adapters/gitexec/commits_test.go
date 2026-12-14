@@ -47,6 +47,36 @@ func TestCommitsBetween(t *testing.T) {
 	}
 }
 
+func TestTags(t *testing.T) {
+	c := newRepo(t)
+	ctx := context.Background()
+	mustRun(t, c, "tag", "-a", "-m", "v0.1.0", "v0.1.0")
+	mustRun(t, c, "switch", "--quiet", "-c", "feat/x")
+	write(t, c.Dir, "a.txt", "a\n")
+	mustRun(t, c, "add", ".")
+	mustRun(t, c, "commit", "--quiet", "-m", "✨ feat: add a")
+	mustRun(t, c, "tag", "-a", "-m", "v0.2.0", "v0.2.0")
+
+	if tags, err := c.Tags(ctx, "main"); err != nil || len(tags) != 1 || tags[0] != "v0.1.0" {
+		t.Errorf("Tags(main) = %q, %v", tags, err)
+	}
+	if tags, err := c.Tags(ctx, "HEAD"); err != nil || len(tags) != 2 {
+		t.Errorf("Tags(HEAD) = %q, %v", tags, err)
+	}
+	mustRun(t, c, "switch", "--quiet", "main")
+	if tags, err := c.Tags(ctx, ""); err != nil || len(tags) != 2 {
+		t.Errorf("Tags() = %q, %v", tags, err)
+	}
+	all, err := c.CommitsBetween(ctx, "", "feat/x")
+	if err != nil {
+		t.Fatal(err)
+	}
+	since, err := c.CommitsBetween(ctx, "v0.1.0", "feat/x")
+	if err != nil || len(since) != 1 || len(all) <= len(since) || all[len(all)-1].ID != since[0].ID {
+		t.Errorf("CommitsBetween: all %d, since v0.1.0 %+v, %v", len(all), since, err)
+	}
+}
+
 // TestTrailersMatchGit compares convention.Trailers with git's own parser.
 func TestTrailersMatchGit(t *testing.T) {
 	if _, err := exec.LookPath("git"); err != nil {

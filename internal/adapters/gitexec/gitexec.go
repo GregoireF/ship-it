@@ -651,11 +651,28 @@ const commitFormat = "--format=%H%x00%P%x00%an%x00%ae%x00%cn%x00%ce%x00%B"
 
 // CommitsBetween implements ports.Git.
 func (c *Client) CommitsBetween(ctx context.Context, from, to string) ([]ports.CommitRecord, error) {
-	out, err := c.Run(ctx, "log", "-z", "--reverse", commitFormat, from+".."+to, "--")
+	revs := to
+	if from != "" {
+		revs = from + ".." + to
+	}
+	out, err := c.Run(ctx, "log", "-z", "--reverse", commitFormat, revs, "--")
 	if err != nil {
 		return nil, err
 	}
 	return ParseCommits(out)
+}
+
+// Tags implements ports.Git.
+func (c *Client) Tags(ctx context.Context, rev string) ([]string, error) {
+	args := []string{"tag", "--list"}
+	if rev != "" {
+		args = append(args, "--merged", rev)
+	}
+	out, err := c.Run(ctx, args...)
+	if err != nil {
+		return nil, err
+	}
+	return strings.Fields(string(out)), nil
 }
 
 // ParseCommits reads the output of `git log -z` with commitFormat.

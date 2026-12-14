@@ -325,6 +325,9 @@ func (d *dryGit) SignedCommits(ctx context.Context, ids []string) (map[string]bo
 	}
 	return signed, nil
 }
+func (d *dryGit) Tags(ctx context.Context, rev string) ([]string, error) {
+	return d.git.Tags(ctx, rev)
+}
 func (d *dryGit) FilesAt(ctx context.Context, rev, dir string) ([]string, error) {
 	return d.git.FilesAt(ctx, rev, dir)
 }

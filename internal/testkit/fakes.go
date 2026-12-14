@@ -42,6 +42,9 @@ type FakeGit struct {
 	// Range is what CommitsBetween returns; RangeAsked records its last range.
 	Range      []ports.CommitRecord
 	RangeAsked *string
+	// TagNames are every tag; ReachableTags those HEAD reaches (Tags).
+	TagNames      []string
+	ReachableTags []string
 	// Signed lists the commits SignedCommits reports as signed.
 	Signed map[string]bool
 	// Files is the tree of the default branch, by path (FilesAt, ReadFileAt).
@@ -268,6 +271,15 @@ func (f FakeGit) CommitsBetween(_ context.Context, from, to string) ([]ports.Com
 		*f.RangeAsked = from + ".." + to
 	}
 	return f.Range, nil
+}
+
+// Tags implements ports.Git: TagNames for every tag, ReachableTags (or
+// TagNames when nil) for the tags a revision reaches.
+func (f FakeGit) Tags(_ context.Context, rev string) ([]string, error) {
+	if rev == "" || f.ReachableTags == nil {
+		return f.TagNames, nil
+	}
+	return f.ReachableTags, nil
 }
 
 // FilesAt implements ports.Git with the paths of Files directly under dir.

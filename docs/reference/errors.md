@@ -909,3 +909,81 @@ Undoing a stack sync found a remote branch, the base of a pull request or its ch
 > The chain line of pull request #{number} was edited since the sync: it is kept.
 
 > Someone pushed to {branch} since the sync: their commits stay on GitHub, the layer is back here only ({detail}).
+
+## Releases: versions and changelogs
+
+### SHIP-E1101
+
+A changelog heading is not one of Keep a Changelog's sections.
+
+*Exit code 1.*
+
+> {at}: "{section}" is not a changelog section (one of {sections}).
+
+### SHIP-E1102
+
+Changelog text comes before any "### <section>".
+
+*Exit code 1.*
+
+> {at}: text before any "### <section>" heading.
+
+### SHIP-E1103
+
+A changelog line is neither an entry ("- ") nor the continuation of one.
+
+*Exit code 1.*
+
+> {at}: text that is not a "- " entry.
+
+### SHIP-E1104
+
+CHANGELOG.md has no [Unreleased] section to date.
+
+*Exit code 1.*
+
+> CHANGELOG.md has no [Unreleased] section.
+
+### SHIP-E1105
+
+CHANGELOG.md has no section for the version.
+
+*Exit code 1.*
+
+> CHANGELOG.md has no section for {version}.
+
+### SHIP-E1106
+
+The version's section has no release date.
+
+*Exit code 1.*
+
+> The section of {version} in CHANGELOG.md has no release date.
+
+### SHIP-E1107
+
+The version's section has no notes.
+
+*Exit code 1.*
+
+> The section of {version} in CHANGELOG.md is empty.
+
+### SHIP-E1108
+
+No commit since the last release calls for a new version, or there are no notes to write.
+
+*Exit code 1.*
+
+> Nothing to write for {version}: [Unreleased] and changelog.d/ are empty.
+
+> Nothing to release: no commit since {tag} changes what users get.
+
+> Nothing to release: no commit changes what users get yet.
+
+### SHIP-E1109
+
+A release date is not YYYY-MM-DD.
+
+*Exit code 1.*
+
+> "{date}" is not a date in the YYYY-MM-DD form.

@@ -6,6 +6,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 Entries wait in [changelog.d](changelog.d/) until the release: `go run ./tools/releasenotes -pending` shows them.
 
+## [0.2.0] - 2026-12-12
+
+Safer pull requests and coding agents: a deep `ship doctor`, a review risk and suggested reviewers in `ship preview`, overlaps with open pull requests caught before the push, one commit per intent, checkpoints you can rewind or take while you edit, rules per coding agent, and `ship release plan`. Built with the patched Go 1.27.5.
+
 ### Added
 
 - `ship doctor --deep` also checks what would fail later: the token's scopes against what the repository needs (`SHIP-E0317`, `SHIP-W0318`), the rulesets that would refuse the branch or its commits, and the project's checks, run once; what it cannot check is reported (`SHIP-W0319`). `ship_doctor` takes `deep` (#54).
@@ -19,6 +23,26 @@ Entries wait in [changelog.d](changelog.d/) until the release: `go run ./tools/r
 - Conflicts seen early: before pushing, `ship publish` warns when an open pull request into the same base changes the same or adjacent lines (`SHIP-W0619`), and `ship status` lists them (`ship.publish.overlaps`, on by default) (#40).
 - The pull request body sums up the diff: the files added, changed, renamed and removed, and the declarations added and removed (`ship.pullRequest.sections.changes`, on by default) (#32).
 - `ship roadmap sync` keeps what people write in an issue below its `Tracked in ROADMAP.md` line: the file owns the title and the summary, the issue can hold the details for contributors.
+- `ship.agents`: rules per coding agent working through `ship mcp`, and `"*"` for every agent. `tools` lists the `ship_*` tools it may call (the others are hidden and refused, `SHIP-E0802`); `protectedPaths` lists files it may not deliver (`SHIP-E0803`, a human delivers them). An organisation policy can enforce them (#48).
+- Coding agents name their own work: `ship_plan` returns the repository's `conventions` (title and branch formats, commit types, scopes, limits), and the skill tells the agent to always propose its title and branch. A refused proposal lists every rule it breaks and proposes a title and a branch that pass, the agent's wording kept when a correction cannot change its meaning (#33).
+- One commit per intent: when the work does several things (a rename, formatting, a feature with its tests, the rest), the line-by-line review (`--plain`) proposes one commit for each, a file split hunk by hunk when needed. The last commit leaves the files exactly as they are, `ship undo` takes them all back, and work changed since the review is refused (`SHIP-E0202`) (#34).
+- The review screen shows the commits of a split by intent: edit each title, move a change to another commit, reorder and merge commits, or switch back to one commit. The line-by-line review (`--plain`) takes the same changes as short commands (`1.2 3`, `up 2`, `merge 1 2`) (#36).
+- `ship rewind`: goes back to a recent checkpoint picked from a list that shows the files changed in each, after showing exactly the files it writes back; `ship undo` right after puts every file back as it was (#39).
+- `ship skill install`: ship-it's Agent Skill, a `SKILL.md` that tells coding agents how to deliver work with ship-it and what to leave to a human, written in `.agents/skills` (Codex, Cursor, VS Code) and `.claude/skills` (Claude Code). `ship mcp install` writes it too (`--no-skill` leaves it out), `ship undo` and `ship uninstall` remove it, and a `SKILL.md` of your own is never replaced (#50).
+- `ship watch`: a checkpoint after each pause in your edits, until Ctrl+C, and none while nothing changes; `ship rewind` goes back to one. `ship gc` keeps them apart from the checkpoints of operations, 48 hours and 200 at most (`ship.watch.pauseSeconds`, `ship.watch.keepHours`, `ship.watch.keepMax`) (#38).
+- `ship release plan` shows the next release of `HEAD`: its version, computed from the commits since the last release tag, the commits that decide it, and its notes, from `changelog.d/` or from the commits.
+
+### Changed
+
+- `publish`, `tidy`, `init`, `label` and `check gates` accept `--yes` (`-y`), like the other commands that write, so scripts and agents can pass it everywhere; `ship publish --yes` opens a draft, as `ship --yes` does (#122, thanks @chiragjangiir).
+
+### Fixed
+
+- The warning about open pull requests that change the same lines keeps every hunk of a file a diff lists twice, and `ship doctor` no longer reads a git version with a negative part; both found by new fuzz tests (#132, thanks @chiragjangiir).
+
+### Security
+
+- Built with Go 1.27.5, which fixes GO-2026-7038 in `encoding/json` and GO-2026-7049, GO-2026-7051 and GO-2026-7052 in `net/http`. ship sends requests to GitHub and decodes its JSON answers, so the fixed standard library matters on its call paths.
 
 ## [0.1.2] - 2026-11-13
 
@@ -114,7 +138,8 @@ First release.
 - Licensed under the Apache License 2.0.
 - English and French interface.
 
-[Unreleased]: https://github.com/GregoireF/ship-it/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/GregoireF/ship-it/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/GregoireF/ship-it/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/GregoireF/ship-it/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/GregoireF/ship-it/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/GregoireF/ship-it/releases/tag/v0.1.0

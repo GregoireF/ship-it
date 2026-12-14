@@ -2,7 +2,7 @@ module github.com/GregoireF/ship-it
 
 go 1.27
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 tool (
 	github.com/GregoireF/addlicense/cmd/addlicense
@@ -11,9 +11,9 @@ tool (
 )
 
 require (
-	charm.land/bubbletea/v2 v2.1.2
+	charm.land/bubbletea/v2 v2.2.0
 	charm.land/lipgloss/v2 v2.1.1
-	github.com/charmbracelet/x/ansi v0.11.10
+	github.com/charmbracelet/x/ansi v0.12.0
 )
 
 require (
