@@ -49,7 +49,7 @@ var Tools = []Tool{
 }
 
 var (
-	Zizmor     = Tool{Name: "zizmor", Version: "1.32.0", Source: PyPI, Repo: "zizmor"}
+	Zizmor     = Tool{Name: "zizmor", Version: "1.33.1", Source: PyPI, Repo: "zizmor"}
 	Actionlint = Tool{Name: "actionlint", Version: "v1.7.12", Source: GitHub, Repo: "rhysd/actionlint"}
 	GoReleaser = Tool{Name: "goreleaser", Version: "v2.19.0", Source: GitHub, Repo: "goreleaser/goreleaser"}
 	Cosign     = Tool{Name: "cosign", Version: "v3.1.4", Source: GitHub, Repo: "sigstore/cosign"}
