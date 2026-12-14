@@ -29,7 +29,7 @@ Pin the action by full commit SHA. The major tag (`v1`) follows the latest compa
 |---|---|---|
 | `title` | yes | The title to check. It reaches `ship` through an environment variable, never through the script text, so a hostile title cannot inject commands. |
 | `version` | yes | A ship release (`1.2.0` or `v1.2.0`): the archive for the runner's OS and architecture is downloaded from the GitHub release of GregoireF/ship-it and its SHA-256 checked against the release's `checksums.txt`. |
-| `verify-attestation` | no | `"true"` also runs `gh attestation verify` on the archive (built by ship-it's release workflow), with the job's token. Default `"false"`. |
+| `verify-attestation` | no | `"true"` also runs `gh attestation verify` on the archive (built by ship-it's release workflow), with the job's token. Default `"true"`; `"false"` keeps only the checksum. |
 
 Linux, macOS and Windows runners, x64 and ARM64. No permission is needed.
 
