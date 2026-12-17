@@ -44,6 +44,10 @@ jobs:
       pull-requests: write # list pull requests and their files, and label them (issues: write alone gets a 403)
       issues: write # labels on issues
     steps:
+      # Write token in this job: audit mode until its egress list is measured.
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       # The base branch, never the pull request's code: it runs with a token
       # that can write labels.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -104,6 +108,10 @@ jobs:
       issues: write # comment on a new issue
       pull-requests: write # comment on a pull request
     steps:
+      # Write token in this job: audit mode until its egress list is measured.
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - name: welcome
         env:
           GH_TOKEN: ${{ github.token }}
