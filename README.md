@@ -40,7 +40,7 @@ Early: works on Linux, macOS and Windows, with GitHub. What comes next is on the
 
 I kept seeing junior developers around me lose confidence with git. A rebase gone wrong, a secret pushed by mistake, a pull request with an empty description: each time, the trouble was not their code but everything around it.
 
-Experienced developers lose time there too. Naming a branch, wording a commit, filling in the template, remembering what this repository expects: none of it is hard, but it comes back ten times a day, and every team and every client does it differently. Histories become hard to read and pull requests uneven.
+Experienced developers lose time there too. Naming a branch, wording a commit, filling in the template, remembering what this repository expects: none of it is hard, but it comes back 10 times a day, and every team and every client does it differently. Histories become hard to read and pull requests uneven.
 
 ship-it takes that part. You write the code. It prepares the branch, the commit and the pull request the way your repository expects, checks your work before anything leaves your machine, and keeps a way back for every step. You see the plan first and can change any of it.
 
@@ -79,7 +79,7 @@ Coding agents commit and open pull requests too, often without your team's rules
 
 It never pushes to your main branch. It never overwrites a teammate's work. It asks before changing anything on GitHub. And `ship undo` takes back what it did.
 
-The details are in [how a delivery works](docs/explanation/how-a-delivery-works.md), and almost every behaviour can be changed in the [settings](docs/reference/settings.md).
+The details are in [how a delivery works](docs/explanation/how-a-delivery-works.md), and almost every behavior can be changed in the [settings](docs/reference/settings.md).
 
 ## Stacked pull requests
 
@@ -106,10 +106,11 @@ irm https://raw.githubusercontent.com/GregoireF/ship-it/main/scripts/install.ps1
 scoop bucket add gregoiref https://github.com/GregoireF/homebrew-tap; scoop install ship
 ```
 
-The scripts check the archive against the release's checksums, and their signature when cosign is installed. Every archive also carries a build provenance signed by the release workflow (SLSA Build Level 2); to check one yourself:
+The scripts check the archive against the release's checksums, and their signature when cosign is installed. Every archive also carries a build provenance signed by the release workflow (SLSA Build Level 2). To check one yourself, verify its checksum, then its provenance:
 
 ```sh
-gh release download -R GregoireF/ship-it -p 'ship_*_linux_amd64.tar.gz'   # latest release
+gh release download -R GregoireF/ship-it -p 'ship_*_linux_amd64.tar.gz' -p checksums.txt   # latest release
+sha256sum --ignore-missing -c checksums.txt
 gh attestation verify ship_*_linux_amd64.tar.gz -R GregoireF/ship-it
 ```
 
@@ -128,7 +129,7 @@ ship undo      # changed your mind
 
 The commands that change something also take `--dry-run`, to see what would happen first.
 
-## Find your path
+## Documentation
 
 | You are… | Start here |
 |---|---|
@@ -140,10 +141,14 @@ The commands that change something also take `--dry-run`, to see what would happ
 
 When something goes wrong, every message carries a code: look it up in the [error reference](docs/reference/errors.md).
 
-## Community
+## Security
 
-Questions: [SUPPORT.md](SUPPORT.md). Please follow the [code of conduct](CODE_OF_CONDUCT.md). Report security issues as described in [SECURITY.md](SECURITY.md), never in a public issue.
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes, never in a public issue. [Install](#install) shows how to check a download's checksum and build provenance.
+
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) walks through the setup and the checks, and the [good first issues](https://github.com/GregoireF/ship-it/issues?q=is%3Aopen+label%3A%22good+first+issue%22) are a good place to start. Questions go to [SUPPORT.md](SUPPORT.md). Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-[Apache License 2.0](LICENSE). Use ship on any code, open or proprietary, change it and redistribute it; keep the licence and copyright notices with it. Third-party notices: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+[Apache License 2.0](LICENSE). Use ship on any code, open or proprietary, change it and redistribute it; keep the license and copyright notices with it. Third-party notices: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
