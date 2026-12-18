@@ -18,7 +18,7 @@
 # larger base for the same git). Git 2.54 in Alpine 3.24, above the 2.43 ship doctor wants.
 # Tag 3.24.3, index digest checked on Docker Hub 2026-10-23; Dependabot (docker
 # ecosystem) keeps it up to date.
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # git: ship's only runtime dependency. ca-certificates: TLS to the GitHub API.
 # openssh-client: git remotes over SSH.
