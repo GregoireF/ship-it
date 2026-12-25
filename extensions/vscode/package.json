@@ -49,9 +49,9 @@
     "test": "esbuild src/test/*.test.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outdir=out/test && node --test \"out/test/*.test.js\""
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/vscode": "1.101.0",
     "esbuild": "^0.28.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
